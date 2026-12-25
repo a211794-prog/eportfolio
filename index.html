@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="TTTM2213 Mobile Application Programming e-Portfolio by Sre Hari A/L Vallyappan (A211794), FTSM UKM. Featuring Labs 1-5, Project 1 (Acoustic Wellness Player), and Project 2 (Acoustic Wellness) aligned with UN SDG 3." />
+  <title>A211794_SreHari_Norizal_Project2 | TTTM2213 e-Portfolio</title>
+  <style>
+    :root {
+      --sdg3: #4C9F38;
+      --sdg3-dark: #357A25;
+      --sdg3-soft: #EBF5E8;
+      --sdg3-border: #C4E0BC;
+      --bg: #F6F9F5;
+      --surface: #FFFFFF;
+      --surface-muted: #F1F5F0;
+      --text: #132018;
+      --text-muted: #4B5D51;
+      --border: #D9E2DA;
+      --shadow: 0 6px 24px rgba(19, 32, 24, 0.06);
+      --shadow-hover: 0 12px 30px rgba(19, 32, 24, 0.10);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --max-w: 1140px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--sdg3-dark);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      width: min(var(--max-w), 92%);
+      margin: 0 auto;
+    }
+
+    /* Sticky Navigation */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      color: var(--text);
+      font-size: 0.96rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--sdg3);
+      color: #FFFFFF;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .brand span.matric {
+      color: var(--sdg3-dark);
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      background: var(--sdg3-soft);
+      color: var(--sdg3-dark);
+      text-decoration: none;
+    }
+
+    /* Hero / Header */
+    header#home {
+      padding: 52px 0 42px;
+      background: linear-gradient(155deg, #FFFFFF 0%, #EDF6EA 62%, #E1F0DC 100%);
+      border-bottom: 1px solid var(--sdg3-border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .pill-badge.sdg {
+      background: var(--sdg3);
+      border-color: var(--sdg3);
+      color: #FFFFFF;
+    }
+
+    h1 {
+      font-size: clamp(1.95rem, 3.8vw, 2.85rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .lead {
+      font-size: 1.02rem;
+      color: var(--text-muted);
+      max-width: 640px;
+      margin-bottom: 22px;
+    }
+
+    .sdg-callout {
+      background: var(--surface);
+      border: 1px solid var(--sdg3-border);
+      border-left: 5px solid var(--sdg3);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      margin-bottom: 24px;
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+
+    .sdg-callout strong {
+      color: var(--sdg3-dark);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      text-decoration: none;
+      border-color: var(--sdg3);
+      color: var(--sdg3-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(76, 159, 56, 0.14);
+    }
+
+    .btn.primary {
+      background: var(--sdg3);
+      border-color: var(--sdg3);
+      color: #FFFFFF;
+    }
+
+    .btn.primary:hover {
+      background: var(--sdg3-dark);
+      border-color: var(--sdg3-dark);
+      color: #FFFFFF;
+    }
+
+    .btn.dark {
+      background: #1B2A20;
+      border-color: #1B2A20;
+      color: #FFFFFF;
+    }
+
+    .btn.dark:hover {
+      background: #0F1A13;
+      border-color: #0F1A13;
+      color: #FFFFFF;
+    }
+
+    .btn.sm {
+      padding: 8px 14px;
+      font-size: 0.84rem;
+    }
+
+    /* Profile Card in Hero */
+    .profile-card {
+      background: var(--surface);
+      border: 1px solid var(--sdg3-border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .profile-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--sdg3) 0%, #2F6E20 100%);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .profile-top h2 {
+      font-size: 1.1rem;
+      margin: 0;
+      line-height: 1.25;
+    }
+
+    .profile-top p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .profile-meta {
+      display: grid;
+      gap: 10px;
+      font-size: 0.88rem;
+    }
+
+    .profile-meta div {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .profile-meta div:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .meta-k {
+      color: var(--text-muted);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .meta-v {
+      color: var(--text);
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .goal-box {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--sdg3-soft);
+      font-size: 0.86rem;
+      color: var(--text);
+    }
+
+    .goal-box strong {
+      color: var(--sdg3-dark);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    /* Sections */
+    section {
+      padding: 48px 0;
+      scroll-margin-top: 64px;
+    }
+
+    section + section {
+      border-top: 1px solid var(--border);
+    }
+
+    .section-head {
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--sdg3-dark);
+      margin-bottom: 4px;
+    }
+
+    h2 {
+      font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+      line-height: 1.25;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      max-width: 740px;
+    }
+
+    /* Cards Grid */
+    .labs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 20px;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--sdg3-border);
+    }
+
+    .card.featured {
+      border: 2px solid var(--sdg3);
+      background: linear-gradient(180deg, #F8FCF6 0%, #FFFFFF 22%);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--sdg3-dark);
+      background: var(--sdg3-soft);
+      border: 1px solid var(--sdg3-border);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .tag.solid {
+      background: var(--sdg3);
+      border-color: var(--sdg3);
+      color: #FFFFFF;
+    }
+
+    .card-date {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      line-height: 1.3;
+      color: var(--text);
+    }
+
+    .card-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* Screenshot Figure */
+    .shot-figure {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--surface-muted);
+    }
+
+    .shot-figure img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      background: var(--surface-muted);
+    }
+
+    .shot-fallback {
+      display: none;
+      aspect-ratio: 16 / 9;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 6px;
+      padding: 16px;
+      text-align: center;
+      background: repeating-linear-gradient(
+        -45deg,
+        #F2F6F1,
+        #F2F6F1 10px,
+        #E9F1E7 10px,
+        #E9F1E7 20px
+      );
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
+    .shot-fallback code {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .shot-figure figcaption {
+      padding: 8px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Responsive YouTube Embed */
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: #0F1711;
+      border: 1px solid var(--border);
+    }
+
+    .video-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.79rem;
+      color: var(--text-muted);
+      margin-top: -6px;
+    }
+
+    /* Mini Callouts inside Cards */
+    .mini-box {
+      background: var(--surface-muted);
+      border-left: 3px solid var(--sdg3);
+      border-radius: 0 8px 8px 0;
+      padding: 11px 13px;
+      font-size: 0.87rem;
+      color: var(--text-muted);
+    }
+
+    .mini-box strong {
+      color: var(--text);
+    }
+
+    .pillar-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      list-style: none;
+    }
+
+    .pillar-list li {
+      background: var(--sdg3-soft);
+      border: 1px solid var(--sdg3-border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.82rem;
+      color: var(--text);
+    }
+
+    .pillar-list li strong {
+      display: block;
+      color: var(--sdg3-dark);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .card-actions {
+      margin-top: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    /* Reflection */
+    .reflection-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .reflection-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--sdg3);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .reflection-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+      color: var(--sdg3-dark);
+    }
+
+    .reflection-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* Skills */
+    .skills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill-pill {
+      background: var(--surface);
+      border: 1px solid var(--sdg3-border);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(19, 32, 24, 0.04);
+    }
+
+    .skill-pill.core {
+      background: var(--sdg3-soft);
+      color: var(--sdg3-dark);
+    }
+
+    /* Resources & Repos */
+    .repo-bar {
+      background: var(--surface);
+      border: 1px solid var(--sdg3-border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow);
+    }
+
+    .repo-bar p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .resource-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .resource-card:hover {
+      border-color: var(--sdg3);
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    .resource-card strong {
+      color: var(--text);
+      font-size: 0.94rem;
+    }
+
+    .resource-card span {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    .ack-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--sdg3);
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+      font-size: 0.89rem;
+      color: var(--text-muted);
+    }
+
+    .ack-box strong {
+      color: var(--text);
+    }
+
+    /* Footer */
+    footer {
+      background: #142219;
+      color: #D2E0D5;
+      padding: 28px 0;
+      text-align: center;
+      font-size: 0.88rem;
+      border-top: 4px solid var(--sdg3);
+    }
+
+    footer a {
+      color: #9EE08C;
+      font-weight: 600;
+    }
+
+    footer p + p {
+      margin-top: 4px;
+      font-size: 0.81rem;
+      color: #A0B5A6;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 860px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pillar-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .labs-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-inner {
+        justify-content: center;
+      }
+
+      .nav-links {
+        justify-content: center;
+        gap: 4px;
+      }
+
+      .nav-links a {
+        font-size: 0.82rem;
+        padding: 5px 9px;
+      }
+
+      .profile-meta div {
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .meta-v {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav aria-label="Primary Navigation">
+    <div class="container nav-inner">
+      <a class="brand" href="#home">
+        <span class="brand-mark" aria-hidden="true">3</span>
+        <span>Sre Hari <span class="matric">| A211794</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#labs">Labs</a>
+        <a href="#projects">Projects</a>
+        <a href="#reflection">Reflection</a>
+        <a href="#skills">Skills</a>
+        <a href="#resources">Resources</a>
+      </div>
+    </div>
+  </nav>
+
+  <header id="home">
+    <div class="container hero-grid">
+      <div>
+        <div class="pill-row">
+          <span class="pill-badge sdg">UN SDG 3: Good Health &amp; Well-being</span>
+          <span class="pill-badge">TTTM2213 · Sem 1 2026/2027</span>
+        </div>
+        <h1>Mobile Application Programming e-Portfolio</h1>
+        <p class="lead">
+          Hi, I’m <strong>Sre Hari A/L Vallyappan</strong>, a third-year Bachelor of Computer Science (Network Technology) student at FTSM, Universiti Kebangsaan Malaysia (UKM). This portfolio documents my weekly Android &amp; Jetpack Compose progression from Lab 1 through Lab 5 and culminates in two SDG 3 applications: <em>Acoustic Wellness Player</em> (Project 1) and <em>Acoustic Wellness</em> (Project 2).
+        </p>
+        <div class="sdg-callout">
+          <strong>SDG 3 — Good Health and Well-being:</strong> Protecting everyday hearing health matters to me because long, unmonitored headphone sessions quietly cause ear fatigue and long-term auditory strain for students and daily listeners.
+        </div>
+        <div class="btn-row">
+          <a class="btn primary" href="#projects">View Projects</a>
+          <a class="btn" href="#labs">Browse Labs 1–5</a>
+          <a class="btn dark" href="https://github.com/a211794-prog/A211794_SreHari_Norizal_Project2" target="_blank" rel="noopener noreferrer">Project 2 GitHub</a>
+        </div>
+      </div>
+
+      <aside class="profile-card" aria-label="Student Profile">
+        <div class="profile-top">
+          <div class="avatar" aria-hidden="true">SH</div>
+          <div>
+            <h2>Sre Hari A/L Vallyappan</h2>
+            <p>FTSM · Universiti Kebangsaan Malaysia</p>
+          </div>
+        </div>
+        <div class="profile-meta">
+          <div>
+            <span class="meta-k">Matric No.</span>
+            <span class="meta-v">A211794</span>
+          </div>
+          <div>
+            <span class="meta-k">Programme</span>
+            <span class="meta-v">B.Sc. Computer Science (Network Tech)</span>
+          </div>
+          <div>
+            <span class="meta-k">Course</span>
+            <span class="meta-v">TTTM2213 Mobile App Programming</span>
+          </div>
+          <div>
+            <span class="meta-k">Instructor</span>
+            <span class="meta-v">Dr. Norizal</span>
+          </div>
+          <div>
+            <span class="meta-k">GitHub</span>
+            <span class="meta-v"><a href="https://github.com/a211794-prog" target="_blank" rel="noopener noreferrer">@a211794-prog</a></span>
+          </div>
+        </div>
+        <div class="goal-box">
+          <strong>Learning Goals</strong>
+          Build reliable offline-first Kotlin apps that connect clean Jetpack Compose UI with persistent storage, live REST APIs, hardware sensors, and cloud-synced data.
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <main>
+    <!-- LABS SECTION -->
+    <section id="labs">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Hands-On Progression</span>
+          <h2>Lab Works (Labs 1–5)</h2>
+          <p class="section-desc">
+            Five weekly Android Studio labs building progressively from declarative Jetpack Compose UI through interactivity, Material Design 3, multi-screen navigation, and Room SQLite persistence.
+          </p>
+        </div>
+
+        <div class="labs-grid">
+          <!-- Lab 1 -->
+          <article class="card">
+            <div class="card-top">
+              <span class="tag">Lab 1 · UI</span>
+              <span class="card-date">Compose Layout</span>
+            </div>
+            <h3>Jetpack Compose Music Player UI</h3>
+            <p class="card-desc">
+              Individual music player screen built with Jetpack Compose featuring the track <em>"Powerhouse"</em> from the <em>Coolie</em> album, structuring album artwork, track metadata, progress layout, and playback controls.
+            </p>
+            <figure class="shot-figure">
+              <img src="./lab1.png" alt="Screenshot of Lab 1 Jetpack Compose Music Player UI showing Powerhouse from Coolie album" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="shot-fallback">
+                <span>Upload screenshot beside <code>index.html</code> as</span>
+                <code>lab1.png</code>
+              </div>
+              <figcaption>Figure 1: Lab 1 — Jetpack Compose UI layout</figcaption>
+            </figure>
+            <div class="video-wrap">
+              <iframe
+                src="https://www.youtube.com/embed/PxzLVLlWaJY"
+                title="Lab 1 UI Video Demonstration"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <div class="video-caption">
+              <span>YouTube Unlisted Demo</span>
+              <a href="https://youtu.be/PxzLVLlWaJY" target="_blank" rel="noopener noreferrer">Open video ↗</a>
+            </div>
+            <div class="mini-box">
+              <strong>Reflection:</strong> Building my first declarative screen in Jetpack Compose taught me how <code>Column</code>, <code>Row</code>, <code>Box</code>, and modifiers replace traditional XML layouts. Seeing the <em>"Powerhouse"</em> player come together quickly gave me confidence to design cleaner spacing and visual hierarchy for later labs.
+            </div>
+          </article>
+
+          <!-- Lab 2 -->
+          <article class="card">
+            <div class="card-top">
+              <span class="tag">Lab 2 · Interaction</span>
+              <span class="card-date">State &amp; Events</span>
+            </div>
+            <h3>Interactive UI &amp; Compose State</h3>
+            <p class="card-desc">
+              Extended static Compose screens with interactive user inputs, clickable controls, and reactive state updates so the interface responds immediately to user actions.
+            </p>
+            <figure class="shot-figure">
+              <img src="./lab2.png" alt="Screenshot of Lab 2 Interactive UI and state updates in Jetpack Compose" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="shot-fallback">
+                <span>Upload screenshot beside <code>index.html</code> as</span>
+                <code>lab2.png</code>
+              </div>
+              <figcaption>Figure 2: Lab 2 — Interactive controls &amp; state updates</figcaption>
+            </figure>
+            <div class="video-wrap">
+              <iframe
+                src="https://www.youtube.com/embed/78dlK_Sbw0w"
+                title="Lab 2 Interaction Video Demonstration"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <div class="video-caption">
+              <span>YouTube Unlisted Demo</span>
+              <a href="https://youtu.be/78dlK_Sbw0w" target="_blank" rel="noopener noreferrer">Open video ↗</a>
+            </div>
+            <div class="mini-box">
+              <strong>Reflection:</strong> Lab 2 helped me understand how Compose recomposition works with <code>remember</code> and <code>mutableStateOf</code> rather than manually mutating views. Handling user input and instant visual feedback cleanly prepared me to wire real form validation and dynamic lists in later tasks.
+            </div>
+          </article>
+
+          <!-- Lab 3 -->
+          <article class="card">
+            <div class="card-top">
+              <span class="tag">Lab 3 · Material Design</span>
+              <span class="card-date">Material 3</span>
+            </div>
+            <h3>Material Design 3 Styling &amp; Components</h3>
+            <p class="card-desc">
+              Applied Material Design 3 theming, typography, colour tokens, cards, and accessible UI components to create a consistent, polished mobile user experience.
+            </p>
+            <figure class="shot-figure">
+              <img src="./lab3.png" alt="Screenshot of Lab 3 Material Design 3 themed Compose interface" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="shot-fallback">
+                <span>Upload screenshot beside <code>index.html</code> as</span>
+                <code>lab3.png</code>
+              </div>
+              <figcaption>Figure 3: Lab 3 — Material Design 3 theme &amp; components</figcaption>
+            </figure>
+            <div class="video-wrap">
+              <iframe
+                src="https://www.youtube.com/embed/0qIm2gSNgx8"
+                title="Lab 3 Material Design Video Demonstration"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <div class="video-caption">
+              <span>YouTube Unlisted Demo</span>
+              <a href="https://youtu.be/0qIm2gSNgx8" target="_blank" rel="noopener noreferrer">Open video ↗</a>
+            </div>
+            <div class="mini-box">
+              <strong>Reflection:</strong> Moving into Material Design 3 showed how centralized colour schemes, elevation, and typographic scales keep multiple components cohesive without hard-coding styles. It also pushed me to pay closer attention to readable contrast and clean card spacing on smaller phone viewports.
+            </div>
+          </article>
+
+          <!-- Lab 4 -->
+          <article class="card">
+            <div class="card-top">
+              <span class="tag">Lab 4 · Navigation</span>
+              <span class="card-date">Multi-Screen Flow</span>
+            </div>
+            <h3>Multi-Screen Navigation &amp; Shared State</h3>
+            <p class="card-desc">
+              Connected multiple Jetpack Compose screens through Navigation Compose with structured routes, argument passing, and shared ViewModel state across screens.
+            </p>
+            <figure class="shot-figure">
+              <img src="./lab4.png" alt="Screenshot of Lab 4 multi-screen navigation flow in Jetpack Compose" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="shot-fallback">
+                <span>Upload screenshot beside <code>index.html</code> as</span>
+                <code>lab4.png</code>
+              </div>
+              <figcaption>Figure 4: Lab 4 — Navigation Compose routes &amp; flow</figcaption>
+            </figure>
+            <div class="video-wrap">
+              <iframe
+                src="https://www.youtube.com/embed/_Hbzqm9NMJs"
+                title="Lab 4 Navigation Video Demonstration"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <div class="video-caption">
+              <span>YouTube Unlisted Demo</span>
+              <a href="https://youtu.be/_Hbzqm9NMJs" target="_blank" rel="noopener noreferrer">Open video ↗</a>
+            </div>
+            <div class="mini-box">
+              <strong>Reflection:</strong> Lab 4 was the turning point where isolated demo screens became a connected mobile application. Setting up a central <code>NavHost</code> and passing route arguments reliably gave me the exact foundation needed to scale up to five screens in Project 1 and seven screens in Project 2.
+            </div>
+          </article>
+
+          <!-- Lab 5 -->
+          <article class="card">
+            <div class="card-top">
+              <span class="tag">Lab 5 · Room</span>
+              <span class="card-date">SQLite Persistence</span>
+            </div>
+            <h3>Room SQLite — Acoustic Session Logger</h3>
+            <p class="card-desc">
+              Replaced temporary in-memory lists with Android Room SQLite persistence using Entities, DAOs, and reactive Kotlin <code>Flow</code> so listening session records survive app restarts offline.
+            </p>
+            <figure class="shot-figure">
+              <img src="./lab5.png" alt="Screenshot of Lab 5 Room SQLite Acoustic Session Logger showing saved sessions" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="shot-fallback">
+                <span>Upload screenshot beside <code>index.html</code> as</span>
+                <code>lab5.png</code>
+              </div>
+              <figcaption>Figure 5: Lab 5 — Room SQLite persistent session logger</figcaption>
+            </figure>
+            <div class="video-wrap">
+              <iframe
+                src="https://www.youtube.com/embed/rHWDZDZgRqA"
+                title="Lab 5 Room SQLite Video Demonstration"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <div class="video-caption">
+              <span>YouTube Unlisted Demo</span>
+              <a href="https://youtu.be/rHWDZDZgRqA" target="_blank" rel="noopener noreferrer">Open video ↗</a>
+            </div>
+            <div class="mini-box">
+              <strong>Reflection:</strong> Integrating Room made data flow click immediately—connecting SQLite tables to DAOs returning <code>Flow</code> and exposing them as <code>StateFlow</code> in the ViewModel kept the UI automatically synchronized after every insert, update, or delete, even after force-closing the app.
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">SDG 3 Capstone Builds</span>
+          <h2>Projects (Project 1 &amp; Project 2)</h2>
+          <p class="section-desc">
+            Consolidating weekly lab milestones into complete, SDG 3–aligned Android applications addressing safer everyday headphone listening and acoustic fatigue awareness.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1 -->
+          <article class="card">
+            <div class="card-top">
+              <span class="tag">Project 1 · Lab 4 + Working Features</span>
+              <span class="card-date">Nov 2026</span>
+            </div>
+            <h3>Acoustic Wellness Player</h3>
+            <p class="card-desc">
+              <strong>Problem Statement:</strong> Listeners often stream music for long stretches without noticing cumulative listening duration or volume habits, increasing ear fatigue and hearing strain over time. Acoustic Wellness Player combines multi-screen Jetpack Compose navigation with shared ViewModel state to help users manage audio sessions more mindfully.
+            </p>
+            <div class="video-wrap">
+              <iframe
+                src="https://www.youtube.com/embed/wAKXUHnpbsw"
+                title="Project 1 Acoustic Wellness Player VSR Video"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <div class="video-caption">
+              <span>Project 1 VSR (YouTube Unlisted)</span>
+              <a href="https://youtu.be/wAKXUHnpbsw" target="_blank" rel="noopener noreferrer">Open video ↗</a>
+            </div>
+            <div class="mini-box">
+              <strong>Lessons Learned:</strong> Assembling five connected screens into one smooth workflow taught me how important clean ViewModel state ownership and predictable navigation routes are when scaling beyond single-screen labs. Structuring the SDG 3 problem clearly also helped me plan which real-world persistence, API, and sensor features mattered most for Project 2.
+            </div>
+            <div class="card-actions">
+              <a class="btn dark sm" href="https://github.com/a211794-prog/A211794_SreHari_Norizal_Project1" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+              <a class="btn sm" href="https://youtu.be/wAKXUHnpbsw" target="_blank" rel="noopener noreferrer">Watch VSR</a>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="card featured">
+            <div class="card-top">
+              <span class="tag solid">Project 2 · Final · 7 Screens</span>
+              <span class="card-date">Dec 2026</span>
+            </div>
+            <h3>Acoustic Wellness</h3>
+            <p class="card-desc">
+              <strong>Problem Statement:</strong> Tracking headphone safety strictly offline lacks environmental context, movement awareness, and shared accountability. Acoustic Wellness expands Project 1 into a 7-screen connected Android app combining Room SQLite, live Open-Meteo weather data, hardware accelerometer sensing, and Firebase Firestore cloud sync.
+            </p>
+            <ul class="pillar-list" aria-label="Project 2 Four Technical Pillars">
+              <li><strong>Local · Room SQLite</strong>Full offline CRUD &amp; reactive Flow for sessions</li>
+              <li><strong>Sensor · Accelerometer</strong><code>MotionSensorManager</code> LOW / MOD / HIGH</li>
+              <li><strong>API · Retrofit</strong>Async <code>@GET</code> live Open-Meteo weather</li>
+              <li><strong>Cloud · Firestore</strong>Real-time <code>community_sessions</code> board &amp; Cheers</li>
+            </ul>
+            <div class="video-wrap">
+              <iframe
+                src="https://www.youtube.com/embed/IPhPmgPxcMo"
+                title="Project 2 Acoustic Wellness VSR Video"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <div class="video-caption">
+              <span>Project 2 VSR (YouTube Unlisted)</span>
+              <a href="https://youtu.be/IPhPmgPxcMo" target="_blank" rel="noopener noreferrer">Open video ↗</a>
+            </div>
+            <div class="mini-box">
+              <strong>Lessons Learned:</strong> Wiring Room <code>Flow</code>, Retrofit async HTTP <code>@GET</code>/<code>@Query</code> calls, hardware accelerometer callbacks via <code>MotionSensorManager</code>, and Firestore snapshot listeners inside one <code>AcousticViewModel</code> taught me real multi-layer Android architecture. I also learned the value of strict repository hygiene—keeping <code>google-services.json</code> and <code>local.properties</code> out of public GitHub commits while documenting setup cleanly in <code>README.md</code>.
+            </div>
+            <div class="card-actions">
+              <a class="btn primary sm" href="https://github.com/a211794-prog/A211794_SreHari_Norizal_Project2" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+              <a class="btn sm" href="https://youtu.be/IPhPmgPxcMo" target="_blank" rel="noopener noreferrer">Watch VSR</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- REFLECTION SECTION -->
+    <section id="reflection">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Learning Journey</span>
+          <h2>Reflection &amp; Growth (Lab 1 → Project 2)</h2>
+          <p class="section-desc">
+            Looking back across the semester on how technical complexity, problem-solving habits, and real-world SDG 3 focus grew step by step.
+          </p>
+        </div>
+
+        <div class="reflection-grid">
+          <article class="reflection-card">
+            <h3>Growth from Lab 1 to Project 2</h3>
+            <p>
+              In Lab 1, I started by composing a single static player interface for <em>"Powerhouse"</em>. By Project 2, I was coordinating seven Jetpack Compose screens backed by Room SQLite persistence, Retrofit network calls, an accelerometer sensor manager, and real-time Firebase Firestore syncing under one clean <code>AcousticViewModel</code>.
+            </p>
+          </article>
+          <article class="reflection-card">
+            <h3>Key Technical Challenges</h3>
+            <p>
+              Keeping UI state reactive without freezing the screen or losing data across restarts pushed me to master Kotlin <code>Flow</code>/<code>StateFlow</code>, exact Open-Meteo <code>@Query</code> parameters (understanding how even a small parameter typo causes HTTP 400 errors), emulator sensor testing, and safe credential handling with <code>.gitignore</code>.
+            </p>
+          </article>
+          <article class="reflection-card">
+            <h3>SDG 3 Health Impact</h3>
+            <p>
+              As someone who cares deeply about audio quality and long listening sessions, grounding every lab in SDG 3 turned coursework into a practical tool. Acoustic Wellness encourages safer, more mindful headphone habits by combining offline logs, outdoor weather context, motion awareness, and shared community pledges.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Capabilities</span>
+          <h2>Skills &amp; Tech Stack</h2>
+          <p class="section-desc">
+            Core languages, Android libraries, APIs, and deployment tools applied across TTTM2213.
+          </p>
+        </div>
+
+        <div class="skills-wrap">
+          <span class="skill-pill core">Kotlin</span>
+          <span class="skill-pill core">Jetpack Compose</span>
+          <span class="skill-pill core">Material Design 3</span>
+          <span class="skill-pill core">Navigation Compose</span>
+          <span class="skill-pill core">ViewModel / Flow / StateFlow</span>
+          <span class="skill-pill core">Room SQLite</span>
+          <span class="skill-pill core">Retrofit &amp; REST APIs</span>
+          <span class="skill-pill core">Open-Meteo API</span>
+          <span class="skill-pill core">Android Accelerometer (SensorManager)</span>
+          <span class="skill-pill core">Firebase Firestore</span>
+          <span class="skill-pill">Android Studio</span>
+          <span class="skill-pill">Gradle (Kotlin DSL)</span>
+          <span class="skill-pill">Git &amp; GitHub</span>
+          <span class="skill-pill">.gitignore Secret Hygiene</span>
+          <span class="skill-pill">HTML5 / CSS3 / GitHub Pages</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESOURCES SECTION -->
+    <section id="resources">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Repositories &amp; References</span>
+          <h2>Resources &amp; Acknowledgements</h2>
+          <p class="section-desc">
+            Source code repositories, APIs, official documentation, and AI assistance disclosure.
+          </p>
+        </div>
+
+        <div class="repo-bar">
+          <div>
+            <strong>Lab &amp; Project GitHub Repositories</strong>
+            <p>Public source code and setup instructions for TTTM2213 (naming format: <code>MatricNo_Name_Instructor_Project</code>).</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn dark sm" href="https://github.com/a211794-prog" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
+            <a class="btn sm" href="https://github.com/a211794-prog/A211794_SreHari_Norizal_Project1" target="_blank" rel="noopener noreferrer">Project 1 Repo</a>
+            <a class="btn primary sm" href="https://github.com/a211794-prog/A211794_SreHari_Norizal_Project2" target="_blank" rel="noopener noreferrer">Project 2 Repo</a>
+          </div>
+        </div>
+
+        <div class="resource-grid">
+          <a class="resource-card" href="https://developer.android.com/compose" target="_blank" rel="noopener noreferrer">
+            <strong>Jetpack Compose</strong>
+            <span>developer.android.com/compose</span>
+          </a>
+          <a class="resource-card" href="https://m3.material.io/" target="_blank" rel="noopener noreferrer">
+            <strong>Material Design 3</strong>
+            <span>m3.material.io</span>
+          </a>
+          <a class="resource-card" href="https://developer.android.com/training/data-storage/room" target="_blank" rel="noopener noreferrer">
+            <strong>Room Persistence Library</strong>
+            <span>developer.android.com/training/data-storage/room</span>
+          </a>
+          <a class="resource-card" href="https://square.github.io/retrofit/" target="_blank" rel="noopener noreferrer">
+            <strong>Retrofit HTTP Client</strong>
+            <span>square.github.io/retrofit</span>
+          </a>
+          <a class="resource-card" href="https://open-meteo.com/en/docs" target="_blank" rel="noopener noreferrer">
+            <strong>Open-Meteo Weather API</strong>
+            <span>open-meteo.com/en/docs</span>
+          </a>
+          <a class="resource-card" href="https://developer.android.com/develop/sensors-and-location/sensors/sensors_motion" target="_blank" rel="noopener noreferrer">
+            <strong>Android Motion Sensors</strong>
+            <span>developer.android.com · Accelerometer</span>
+          </a>
+          <a class="resource-card" href="https://firebase.google.com/docs/firestore" target="_blank" rel="noopener noreferrer">
+            <strong>Firebase Cloud Firestore</strong>
+            <span>firebase.google.com/docs/firestore</span>
+          </a>
+          <a class="resource-card" href="https://sdgs.un.org/goals/goal3" target="_blank" rel="noopener noreferrer">
+            <strong>UN SDG 3 Overview</strong>
+            <span>sdgs.un.org/goals/goal3</span>
+          </a>
+          <a class="resource-card" href="https://pages.github.com/" target="_blank" rel="noopener noreferrer">
+            <strong>GitHub Pages Docs</strong>
+            <span>pages.github.com</span>
+          </a>
+        </div>
+
+        <div class="ack-box">
+          <strong>Acknowledgement of AI Assistance:</strong> Google Gemini was used as a learning and productivity aid to help structure the VSR presentation scripts, review Android debugging concepts, draft the initial <code>index.html</code> e-Portfolio layout, and prepare documentation checklists. All Android Studio implementation, app testing, GitHub deployment, screenshots, and video recordings were completed and verified by Sre Hari A/L Vallyappan (A211794).
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Sre Hari A/L Vallyappan · Matric No. <strong>A211794</strong> · 2026</p>
+      <p>TTTM2213 Mobile Application Programming · FTSM, Universiti Kebangsaan Malaysia (UKM) · Instructor: Dr. Norizal · <a href="https://github.com/a211794-prog" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+    </div>
+  </footer>
+</body>
+</html>
